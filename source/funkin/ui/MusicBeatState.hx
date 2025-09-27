@@ -138,18 +138,13 @@ class MusicBeatState extends FlxTransitionableState
 		Conductor.stepHit.remove(this.stepHit);
 	}
 
-	function handleFunctionControls():Void
-	{
-		// Emergency exit button.
-		if (FlxG.keys.justPressed.F4)
-		{
-			FlxG.switchState(() -> new PlayState());
-		}
-	}
+	public function handleFunctionControls():Void {}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
+
+		handleFunctionControls();
 	}
 
 	override function onFocus():Void
