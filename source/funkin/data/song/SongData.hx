@@ -82,3 +82,67 @@ class SongTimeChange implements ICloneable<SongTimeChange>
 		return 'SongTimeChange(${this.timeStamp}ms,${this.bpm}bpm)';
 	}
 }
+
+/**
+ * Metadata for a song only used for the music.
+ * For example, the menu music.
+ */
+class SongMusicData implements ICloneable<SongMusicData>
+{
+	@:default("Unknown")
+	public var songName:String;
+
+	@:default("Unknown")
+	public var artist:String;
+
+	@:optional
+	@:default(96)
+	public var divisions:Null<Int>; // Optional field
+
+	@:optional
+	@:default(false)
+	public var looped:Null<Bool>;
+
+	// @:default(funkin.data.song.SongData.SongTimeFormat.MILLISECONDS)
+	public var timeFormat:String = 'ms';
+
+	// @:default(funkin.data.song.SongData.SongTimeChange.DEFAULT_SONGTIMECHANGES)
+	public var timeChanges:Array<SongTimeChange>;
+
+	/**
+	 * Defaults to `Constants.DEFAULT_VARIATION`. Populated later.
+	 */
+	@:jignored
+	public var variation:String;
+
+	public function new(songName:String, artist:String, variation:String = 'default')
+	{
+		this.songName = songName;
+		this.artist = artist;
+		this.timeFormat = 'ms';
+		this.divisions = null;
+		this.timeChanges = [new SongTimeChange(0, 100)];
+		this.looped = false;
+		// Variation ID.
+		this.variation = variation == null ? 'default' : variation;
+	}
+
+	public function clone():SongMusicData
+	{
+		var result:SongMusicData = new SongMusicData(this.songName, this.artist, this.variation);
+		result.timeFormat = this.timeFormat;
+		result.divisions = this.divisions;
+		result.timeChanges = this.timeChanges.clone();
+		result.looped = this.looped;
+
+		return result;
+	}
+
+	/**
+	 * Produces a string representation suitable for debugging.
+	 */
+	public function toString():String
+	{
+		return 'SongMusicData(${this.songName} by ${this.artist}, variation ${this.variation})';
+	}
+}

@@ -5,6 +5,7 @@ import flixel.addons.transition.FlxTransitionableState;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import flixel.util.FlxSort;
+import funkin.audio.FunkinSound;
 import funkin.util.SortUtil;
 
 /**
@@ -131,6 +132,7 @@ class MusicBeatState extends FlxTransitionableState
 	@:nullSafety(Off)
 	override function startOutro(onComplete:() -> Void):Void
 	{
+		FunkinSound.stopAllAudio();
 		onComplete();
 	}
 
