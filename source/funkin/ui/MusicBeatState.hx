@@ -46,75 +46,6 @@ class MusicBeatState extends FlxTransitionableState
 		subStateClosed.add(onCloseSubStateComplete);
 	}
 
-	#if mobile
-	public var hitbox:Null<FunkinHitbox>;
-	public var backButton:Null<FunkinBackButton>;
-	public var optionsButton:Null<FunkinOptionsButton>;
-	public var camControls:Null<FunkinCamera>;
-
-	public function addHitbox(visible:Bool = true, initInput:Bool = true, ?schemeOverride:String, ?directionsOverride:Array<NoteDirection>,
-			?colorsOverride:Array<FlxColor>):Void
-	{
-		if (hitbox != null)
-		{
-			hitbox.kill();
-			remove(hitbox);
-			hitbox.destroy();
-		}
-
-		if (camControls == null)
-		{
-			camControls = new FunkinCamera('camControls');
-			FlxG.cameras.add(camControls, false);
-			camControls.bgColor = 0x0;
-		}
-
-		hitbox = new FunkinHitbox(schemeOverride, directionsOverride, colorsOverride);
-		hitbox.cameras = [camControls];
-		hitbox.visible = visible;
-		add(hitbox);
-
-		if (initInput)
-			PreciseInputHandler.initializeHitbox(hitbox);
-	}
-
-	public function addBackButton(?xPos:Float = 0, ?yPos:Float = 0, ?color:FlxColor = FlxColor.WHITE, ?confirmCallback:Void->Void = null,
-			?restOpacity:Float = 0.3, ?instant:Bool = false):Void
-	{
-		if (backButton != null)
-			remove(backButton);
-
-		if (camControls == null)
-		{
-			camControls = new FunkinCamera('camControls');
-			FlxG.cameras.add(camControls, false);
-			camControls.bgColor = 0x0;
-		}
-
-		backButton = new FunkinBackButton(xPos, yPos, color, confirmCallback, restOpacity, instant);
-		backButton.cameras = [camControls];
-		add(backButton);
-	}
-
-	// this should get moved post ui update but this is easier rn lolll
-	public function addOptionsButton(?xPos:Float = 0, ?yPos:Float = 0, ?confirmCallback:Void->Void = null, ?instant:Bool = false):Void
-	{
-		if (optionsButton != null)
-			remove(optionsButton);
-
-		if (camControls == null)
-		{
-			camControls = new FunkinCamera('camControls');
-			FlxG.cameras.add(camControls, false);
-			camControls.bgColor = 0x0;
-		}
-
-		optionsButton = new FunkinOptionsButton(xPos, yPos, confirmCallback, instant);
-		optionsButton.cameras = [camControls];
-		add(optionsButton);
-	}
-	#end
-
 	override function create()
 	{
 		super.create();
@@ -128,11 +59,6 @@ class MusicBeatState extends FlxTransitionableState
 	public override function destroy():Void
 	{
 		super.destroy();
-
-		#if mobile
-		if (camControls != null)
-			FlxG.cameras.remove(camControls);
-		#end
 
 		Conductor.beatHit.remove(this.beatHit);
 		Conductor.stepHit.remove(this.stepHit);
