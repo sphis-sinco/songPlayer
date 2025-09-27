@@ -1,8 +1,8 @@
-package;
+package sphis.songplayer;
 
-import flixel.FlxState;
+import funkin.ui.MusicBeatState;
 
-class PlayState extends FlxState
+class PlayState extends MusicBeatState
 {
 	override public function create()
 	{
