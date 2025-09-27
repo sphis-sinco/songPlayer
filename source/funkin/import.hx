@@ -1,4 +1,4 @@
-package;
+package funkin;
 
 #if !macro
 // Only import these when we aren't in a macro.
